@@ -215,6 +215,13 @@
   #rcpt .rc-qr svg{display:block;margin:0 auto;width:150px;height:150px}
   #rcpt.p-a4 .rc-qr svg{width:170px;height:170px}
   #rcpt.p-58 .rc-qr svg{width:130px;height:130px}
+  .dpr{display:flex;gap:8px;margin-top:10px}
+  .dcol{flex:1;display:flex;flex-direction:column;gap:5px;min-width:0}
+  .dbtn{width:100%;background:var(--btn);color:#fff;padding:11px 6px;font-size:13px;line-height:1.25;min-height:46px}
+  .dbtn:disabled{opacity:.55}
+  .dst{font-size:11.5px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dst.on{color:var(--green)} .dst.off{color:var(--muted)}
+  #prMsg{font-size:12.5px;min-height:16px;margin-top:8px;text-align:center;line-height:1.4}
   #rcpt .rc-scan{font-weight:800;font-size:1.05em;margin-top:2px}
   #rcpt .rc-upi{font-size:.8em;word-break:break-all}
   #rcpt.p-80 .rc-logo{width:46px;height:46px;border-radius:11px}
@@ -569,6 +576,12 @@
     <div class="rwrap"><div id="rcpt" class="p-a4"></div></div>
     <div class="hint np" data-i18n="pr_hint"></div>
     <button class="done np" id="prGo" data-i18n="pr_go"></button>
+    <div class="np dpr">
+      <div class="dcol"><button class="dbtn" id="prUsb" data-i18n="pr_usb"></button><div class="dst off" id="stUsb"></div></div>
+      <div class="dcol"><button class="dbtn" id="prBt" data-i18n="pr_bt"></button><div class="dst off" id="stBt"></div></div>
+    </div>
+    <div id="prMsg" class="np"></div>
+    <div class="hint np" data-i18n="pr_direct_hint"></div>
     <button class="sec np" id="prClose" data-i18n="close"></button>
   </div>
 </div>
@@ -605,6 +618,7 @@
       aria_theme:"थीम बदला", aria_edit:"दुकानाचं नाव आणि लोगो बदला",
       s_date:"तारीख", s_income:"उत्पन्न", s_expense:"खर्च", s_net:"आजची शिल्लक",
       s_entries:"नोंदी", s_total:"एकूण शिल्लक", loc:"mr-IN",
+      pr_usb:"थेट USB प्रिंट (Type-C)", pr_bt:"थेट ब्लूटूथ प्रिंट", st_conn:"जोडलेला", st_disc:"जोडलेला नाही", pr_connecting:"प्रिंटरला जोडत आहे…", pr_sending:"प्रिंट होत आहे…", pr_done:"प्रिंटरला पाठवलं ✓", pr_direct_hint:"58mm (2 इंच) थर्मल प्रिंटर. पहिल्यांदा प्रिंटर निवडावा लागतो, नंतर एका टॅपमध्ये प्रिंट. मराठी/हिंदी मजकूर चित्र म्हणून छापला जातो.", err_nousb:"हा ब्राउझर USB प्रिंटला सपोर्ट करत नाही. Chrome (Android/Windows) वापरा किंवा Print / Save PDF.", err_nobt:"हा ब्राउझर ब्लूटूथ प्रिंटला सपोर्ट करत नाही. Chrome (Android/Windows) वापरा किंवा Print / Save PDF.", err_usbnone:"USB प्रिंटर निवडला नाही. केबल जोडून पुन्हा दाबा; यादीत दिसत नसेल तर पुन्हा दाबल्यावर सगळी USB उपकरणं दिसतील.", err_usbclaim:"USB प्रिंटर उघडता आला नाही (दुसऱ्या ड्रायव्हरने वापरात आहे). केबल पुन्हा जोडा, किंवा Save PDF वापरा. Windows वर WinUSB ड्रायव्हर लागू शकतो.", err_btnone:"ब्लूटूथ प्रिंटर निवडला नाही. प्रिंटर चालू आहे का बघा. यादीत दिसत नसेल तर तो Bluetooth Classic असू शकतो: Type-C USB किंवा Save PDF वापरा.", err_btclassic:"हा प्रिंटर Bluetooth Classic वाटतो, ब्राउझर त्याला थेट जोडू शकत नाही. Type-C USB किंवा Save PDF वापरा.", err_btfail:"ब्लूटूथ जोडणी तुटली. प्रिंटर जवळ आणून पुन्हा दाबा.", err_fail:"प्रिंट झालं नाही. प्रिंटर चालू व जोडलेला आहे का बघा, किंवा Save PDF वापरा.", 
       shop_phone:"दुकानाचा फोन नंबर", shop_phone_ph:"उदा. 9876543210", shop_addr:"दुकानाचा पत्ता", shop_addr_ph:"गाव / गल्ली / शहर", shop_upi:"UPI आयडी (QR साठी)", upi_hint:"बिलावर पैसे भरण्याचा QR छापला जाईल. उदा. shop@upi", upi_ok:"✓ UPI आयडी बरोबर आहे, बिलावर QR येईल", upi_bad:"UPI आयडी चुकीचा दिसतो (उदा. name@bank)", rc_phone:"फोन", qr_scan:"स्कॅन करा आणि ₹{n} भरा", 
       nav_report:"रिपोर्ट", r_title:"मासिक रिपोर्ट", r_month:"महिना निवडा",
       r_sales:"महिन्याची एकूण विक्री", r_bills:"एकूण बिलं", r_avg:"सरासरी बिल",
@@ -669,6 +683,7 @@
       aria_theme:"थीम बदलें", aria_edit:"दुकान का नाम और लोगो बदलें",
       s_date:"तारीख़", s_income:"आमदनी", s_expense:"खर्च", s_net:"आज की बचत",
       s_entries:"एंट्रियाँ", s_total:"कुल बैलेंस", loc:"hi-IN",
+      pr_usb:"सीधे USB प्रिंट (Type-C)", pr_bt:"सीधे ब्लूटूथ प्रिंट", st_conn:"जुड़ा है", st_disc:"जुड़ा नहीं", pr_connecting:"प्रिंटर से जुड़ रहे हैं…", pr_sending:"प्रिंट हो रहा है…", pr_done:"प्रिंटर को भेज दिया ✓", pr_direct_hint:"58mm (2 इंच) थर्मल प्रिंटर। पहली बार प्रिंटर चुनना पड़ता है, फिर एक टैप में प्रिंट। मराठी/हिंदी टेक्स्ट चित्र के रूप में छपता है।", err_nousb:"यह ब्राउज़र USB प्रिंट सपोर्ट नहीं करता। Chrome (Android/Windows) इस्तेमाल करें या Print / Save PDF।", err_nobt:"यह ब्राउज़र ब्लूटूथ प्रिंट सपोर्ट नहीं करता। Chrome (Android/Windows) इस्तेमाल करें या Print / Save PDF।", err_usbnone:"USB प्रिंटर नहीं चुना। केबल जोड़कर फिर दबाएँ; सूची में न दिखे तो दोबारा दबाने पर सभी USB डिवाइस दिखेंगे।", err_usbclaim:"USB प्रिंटर खुल नहीं सका (दूसरे ड्राइवर के उपयोग में है)। केबल फिर जोड़ें या Save PDF इस्तेमाल करें। Windows पर WinUSB ड्राइवर लग सकता है।", err_btnone:"ब्लूटूथ प्रिंटर नहीं चुना। प्रिंटर चालू है या देखें। सूची में न दिखे तो वह Bluetooth Classic हो सकता है: Type-C USB या Save PDF इस्तेमाल करें।", err_btclassic:"यह प्रिंटर Bluetooth Classic लगता है, ब्राउज़र इसे सीधे नहीं जोड़ सकता। Type-C USB या Save PDF इस्तेमाल करें।", err_btfail:"ब्लूटूथ कनेक्शन टूट गया। प्रिंटर पास लाकर फिर दबाएँ।", err_fail:"प्रिंट नहीं हुआ। प्रिंटर चालू और जुड़ा है या देखें, या Save PDF इस्तेमाल करें।", 
       shop_phone:"दुकान का फ़ोन नंबर", shop_phone_ph:"जैसे 9876543210", shop_addr:"दुकान का पता", shop_addr_ph:"गाँव / गली / शहर", shop_upi:"UPI आईडी (QR के लिए)", upi_hint:"बिल पर भुगतान का QR छपेगा। जैसे shop@upi", upi_ok:"✓ UPI आईडी सही है, बिल पर QR आएगा", upi_bad:"UPI आईडी गलत लगती है (जैसे name@bank)", rc_phone:"फ़ोन", qr_scan:"स्कैन करें और ₹{n} चुकाएँ", 
       nav_report:"रिपोर्ट", r_title:"मासिक रिपोर्ट", r_month:"महीना चुनें",
       r_sales:"महीने की कुल बिक्री", r_bills:"कुल बिल", r_avg:"औसत बिल",
@@ -733,6 +748,7 @@
       aria_theme:"Switch theme", aria_edit:"Edit shop name and logo",
       s_date:"Date", s_income:"Income", s_expense:"Expense", s_net:"Today's Net",
       s_entries:"Entries", s_total:"Total Balance", loc:"en-IN",
+      pr_usb:"Direct USB Print (Type-C)", pr_bt:"Direct Bluetooth Print", st_conn:"Connected", st_disc:"Disconnected", pr_connecting:"Connecting to printer…", pr_sending:"Printing…", pr_done:"Sent to printer ✓", pr_direct_hint:"For 58mm (2-inch) thermal printers. Pick the printer once, then print in one tap. Marathi/Hindi text is printed as an image.", err_nousb:"This browser does not support USB printing. Use Chrome on Android/Windows, or Print / Save PDF.", err_nobt:"This browser does not support Bluetooth printing. Use Chrome on Android/Windows, or Print / Save PDF.", err_usbnone:"No USB printer selected. Connect the cable and tap again; if it is not listed, tapping again shows all USB devices.", err_usbclaim:"Could not open the USB printer (a system driver is using it). Reconnect the cable or use Save PDF. On Windows a WinUSB driver may be needed.", err_btnone:"No Bluetooth printer selected. Check the printer is on. If it is not listed it may be Bluetooth Classic: use Type-C USB or Save PDF.", err_btclassic:"This looks like a Bluetooth Classic printer, which the browser cannot connect to directly. Use Type-C USB or Save PDF.", err_btfail:"Bluetooth connection dropped. Bring the printer closer and tap again.", err_fail:"Printing failed. Check the printer is on and connected, or use Save PDF.", 
       shop_phone:"Shop phone number", shop_phone_ph:"e.g. 9876543210", shop_addr:"Shop address", shop_addr_ph:"Village / street / city", shop_upi:"UPI ID (for QR)", upi_hint:"A payment QR will be printed on the bill. e.g. shop@upi", upi_ok:"✓ UPI ID looks good, QR will show on bills", upi_bad:"UPI ID looks wrong (e.g. name@bank)", rc_phone:"Phone", qr_scan:"Scan & Pay ₹{n}", 
       nav_report:"Report", r_title:"Monthly Report", r_month:"Select month",
       r_sales:"Total Sales this Month", r_bills:"Total Bills", r_avg:"Average Bill",
@@ -1691,7 +1707,7 @@
       for(var y = 0; y < m.length; y++) for(var x = 0; x < m.length; x++) if(m[y][x]) d += "M" + (x+q) + " " + (y+q) + "h1v1h-1z";
       return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+s+' '+s+'" shape-rendering="crispEdges" role="img" aria-label="UPI QR"><rect width="'+s+'" height="'+s+'" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>';
     }
-    return {svg: svg};
+    return {svg: svg, make: make};
   })();
 
   /* ---------- Print / PDF bill ---------- */
@@ -1709,8 +1725,12 @@
     var id = upiId.trim();
     if(!UPI_RE.test(id) || !(b.total > 0)) return "";
     if(b.mode === "udhari" && b.paid) return "";
-    var url = "upi://pay?pa=" + id + "&pn=" + encodeURIComponent(shopName) + "&am=" + (Math.round(b.total*100)/100).toFixed(2) + "&cu=INR";
-    return QR.svg(url);
+    return QR.svg(upiUrl(b));
+  }
+  function upiUrl(b){
+    var id = upiId.trim();
+    if(!UPI_RE.test(id) || !(b.total > 0) || (b.mode === "udhari" && b.paid)) return "";
+    return "upi://pay?pa=" + id + "&pn=" + encodeURIComponent(shopName) + "&am=" + (Math.round(b.total*100)/100).toFixed(2) + "&cu=INR";
   }
   function rcptHtml(b, pp){
     var a4 = (pp === "a4"), h = "";
@@ -1754,12 +1774,13 @@
     });
   }
   function openPrint(b){
-    printBill = b;
+    printBill = b; setMsg("prMsg", null); paintDirect();
     $("printModal").classList.add("open");
     document.body.classList.add("pm-open");
     paintPrint();
   }
   function closePrint(){
+    setMsg("prMsg", null);
     $("printModal").classList.remove("open");
     document.body.classList.remove("pm-open");
   }
@@ -1771,6 +1792,273 @@
   $("prGo").onclick = function(){ paintPrint(); try{ window.print(); }catch(e){} };
   $("prClose").onclick = closePrint;
   $("printModal").addEventListener("click", function(e){ if(e.target === $("printModal")) closePrint(); });
+
+  /* ---------- Direct thermal printing: ESC/POS over WebUSB / Web Bluetooth (58mm, 32 chars) ---------- */
+  var TP = {W:384, COLS:32, usb:null, usbOut:0, usbIf:-1, usbAll:false, ble:null, bleChar:null, busy:false};
+  var BLE_SERVICES = [
+    "000018f0-0000-1000-8000-00805f9b34fb",
+    "0000ff00-0000-1000-8000-00805f9b34fb", "0000ffe0-0000-1000-8000-00805f9b34fb",
+    "0000fee7-0000-1000-8000-00805f9b34fb", "0000ae30-0000-1000-8000-00805f9b34fb",
+    "0000fff0-0000-1000-8000-00805f9b34fb", "0000e0ff-0000-1000-8000-00805f9b34fb",
+    "49535343-fe7d-4ae5-8fa9-9fafd205e455", "e7810a71-73ae-499d-8c15-faa9aef0c3f2",
+    "00001101-0000-1000-8000-00805f9b34fb", "0000fff6-0000-1000-8000-00805f9b34fb"
+  ];
+  var USB_VENDORS = [0x0416,0x0483,0x04b8,0x0fe6,0x28e9,0x1fc9,0x0471,0x1a86,0x0dd4,0x0456,0x2730,0x1d90,0x20d1,0x0519,0x154f];
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  function isAscii(s){ return /^[\x20-\x7e]*$/.test(s); }
+  function asc(s){ var a = []; for(var i = 0; i < s.length; i++){ var c = s.charCodeAt(i); a.push(c >= 32 && c < 127 ? c : 63); } return a; }
+  function num(n){ return String(Math.round(n*100)/100); }
+  function padLR(l, r, w){
+    var room = w - r.length - 1; if(l.length > room) l = l.slice(0, Math.max(room, 0));
+    var sp = w - l.length - r.length; return l + new Array(sp + 1).join(" ") + r;
+  }
+  function wrapAscii(s, w){
+    var out = [], words = s.split(/\s+/), cur = "";
+    words.forEach(function(wd){
+      while(wd.length > w){ if(cur){ out.push(cur); cur = ""; } out.push(wd.slice(0, w)); wd = wd.slice(w); }
+      var tst = cur ? cur + " " + wd : wd;
+      if(tst.length <= w) cur = tst; else { out.push(cur); cur = wd; }
+    });
+    if(cur) out.push(cur);
+    return out;
+  }
+  // canvas (width 384) -> GS v 0 raster bands. dither:true for photos/logos
+  function rasterSegs(c, dither){
+    var w = c.width, h = c.height, g = c.getContext("2d"), px = g.getImageData(0, 0, w, h).data;
+    var gray = new Float32Array(w*h), i, x, y;
+    for(i = 0; i < w*h; i++){
+      var a = px[i*4+3] / 255;
+      gray[i] = (0.299*px[i*4] + 0.587*px[i*4+1] + 0.114*px[i*4+2]) * a + 255 * (1 - a);
+    }
+    var bits = new Uint8Array(w*h);
+    for(y = 0; y < h; y++) for(x = 0; x < w; x++){
+      var k = y*w + x, old = gray[k], nw = old < (dither ? 128 : 150) ? 0 : 255;
+      bits[k] = nw === 0 ? 1 : 0;
+      if(dither){
+        var er = old - nw;
+        if(x+1 < w) gray[k+1] += er*7/16;
+        if(y+1 < h){ if(x > 0) gray[k+w-1] += er*3/16; gray[k+w] += er*5/16; if(x+1 < w) gray[k+w+1] += er/16; }
+      }
+    }
+    var bw = w >> 3, segs = [];
+    for(var y0 = 0; y0 < h; y0 += 96){
+      var bh = Math.min(96, h - y0), d = [0x1D, 0x76, 0x30, 0x00, bw & 255, bw >> 8, bh & 255, bh >> 8];
+      for(y = 0; y < bh; y++) for(var bx = 0; bx < bw; bx++){
+        var v = 0; for(var b = 0; b < 8; b++) v = (v << 1) | bits[(y0+y)*w + bx*8 + b];
+        d.push(v);
+      }
+      segs.push({d:d, r:true});
+    }
+    return segs;
+  }
+  function textBitmap(str, o){
+    var size = o.size || 24, font = (o.bold ? "bold " : "") + size + "px 'Noto Sans Devanagari','Noto Sans','Mangal',system-ui,sans-serif";
+    var c = document.createElement("canvas"); c.width = TP.W; c.height = 10;
+    var g = c.getContext("2d"); g.font = font;
+    var lines = [], cur = "";
+    str.split(/\s+/).forEach(function(wd){
+      var tst = cur ? cur + " " + wd : wd;
+      if(!cur || g.measureText(tst).width <= TP.W - 6) cur = tst; else { lines.push(cur); cur = wd; }
+    });
+    if(cur) lines.push(cur);
+    var lh = Math.round(size*1.4);
+    c.height = lines.length*lh + 6;
+    g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+    g.fillStyle = "#000"; g.font = font; g.textBaseline = "top";
+    lines.forEach(function(ln, i){
+      var wd = g.measureText(ln).width, x = o.align === "c" ? (TP.W - wd)/2 : o.align === "r" ? TP.W - wd - 2 : 2;
+      g.fillText(ln, Math.max(x, 0), i*lh + 3);
+    });
+    return rasterSegs(c, false);
+  }
+  function loadImg(src){
+    return new Promise(function(res, rej){ var im = new Image(); im.onload = function(){ res(im); }; im.onerror = rej; im.src = src; });
+  }
+  async function logoSegs(){
+    var src = logo;
+    if(!src){ uid++; src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(logoSvg("p" + uid).replace("<svg ", '<svg width="240" height="240" ')); }
+    var im = await loadImg(src), S = 120;
+    var c = document.createElement("canvas"); c.width = TP.W; c.height = S + 8;
+    var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+    var r = Math.min(S / im.width, S / im.height), w = im.width*r, h = im.height*r;
+    g.drawImage(im, (TP.W - w)/2, 4 + (S - h)/2, w, h);
+    return rasterSegs(c, true);
+  }
+  function qrSegs(url){
+    var m = QR.make(url); if(!m) return [];
+    var n = m.length, q = 2, sc = Math.max(2, Math.floor(196 / (n + 2*q))), side = (n + 2*q) * sc;
+    var c = document.createElement("canvas"); c.width = TP.W; c.height = side + 4;
+    var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+    g.fillStyle = "#000"; var ox = Math.floor((TP.W - side)/2) + q*sc, oy = 2 + q*sc;
+    for(var y = 0; y < n; y++) for(var x = 0; x < n; x++) if(m[y][x]) g.fillRect(ox + x*sc, oy + y*sc, sc, sc);
+    return rasterSegs(c, false);
+  }
+  async function buildEscpos(b){
+    var out = [], COLS = TP.COLS;
+    function raw(a){ out.push({d:a, r:false}); }
+    function txt(s){ raw(asc(s).concat([0x0A])); }
+    function align(c){ raw([0x1B, 0x61, c === "c" ? 1 : c === "r" ? 2 : 0]); }
+    function line(s, o){
+      o = o || {};
+      if(isAscii(s)){
+        align(o.align || "l"); raw([0x1B, 0x45, o.bold ? 1 : 0]);
+        if(o.big) raw([0x1D, 0x21, o.big]);
+        (o.pre ? [s] : wrapAscii(s, o.big & 0x10 ? COLS/2 : COLS)).forEach(txt);
+        if(o.big) raw([0x1D, 0x21, 0]);
+        raw([0x1B, 0x45, 0]);
+      }else{
+        textBitmap(s, {bold:o.bold, size:o.big ? 32 : 24, align:o.align || "l"}).forEach(function(sg){ out.push(sg); });
+      }
+    }
+    var sep = new Array(COLS + 1).join("-");
+    raw([0x1B, 0x40]);                         // initialize
+    raw([0x1B, 0x37, 0x05, 0x50, 0x02]);       // heating: max dots, time, interval (battery-safe)
+    try{ var lg = await logoSegs(); align("c"); lg.forEach(function(sg){ out.push(sg); }); }catch(e){}
+    var nm = shopName;
+    line(nm, {align:"c", bold:true, big: isAscii(nm) && nm.length <= 16 ? 0x11 : 0x01});
+    if(shopAddr.trim()) line(shopAddr.trim().replace(/\s*\n\s*/g, ", "), {align:"c"});
+    if(shopPhone.trim()) line("Ph: " + shopPhone.trim(), {align:"c"});
+    line(sep);
+    line("Bill #" + b.no + "  " + billDate(b) + " " + b.time);
+    line("Customer: " + (b.name || "Walk-in") + (b.phone ? " " + shortPhone(b.phone) : ""));
+    line(sep);
+    b.items.forEach(function(l){
+      line(l.n);
+      line(padLR(l.q + " x " + num(l.p), num(r2(l.p*l.q)), COLS), {pre:true});
+    });
+    line(sep);
+    align("l"); raw([0x1B, 0x45, 1, 0x1D, 0x21, 0x01]);
+    txt(padLR("TOTAL", "Rs " + num(b.total), COLS));
+    raw([0x1D, 0x21, 0, 0x1B, 0x45, 0]);
+    var pay = b.mode === "cash" ? "Cash" : b.mode === "upi" ? "UPI" : "Udhari (" + (b.paid ? "Paid" : "Pending") + ")";
+    line("Payment: " + pay);
+    var url = upiUrl(b);
+    if(url){
+      line(sep);
+      align("c"); qrSegs(url).forEach(function(sg){ out.push(sg); });
+      line("Scan & Pay Rs " + num(b.total), {align:"c", bold:true});
+      line("UPI: " + upiId.trim(), {align:"c"});
+    }
+    line(sep);
+    line("Thank you! Visit again.", {align:"c", bold:true});
+    raw([0x1B, 0x61, 0, 0x1B, 0x64, 0x04]);    // feed 4 lines
+    return out;
+  }
+  /* transports */
+  async function sendSegs(segs, write, chunk){
+    for(var s = 0; s < segs.length; s++){
+      var d = segs[s].d, delay = segs[s].r ? 25 : 8;
+      for(var i = 0; i < d.length; i += chunk){
+        await write(new Uint8Array(d.slice(i, i + chunk)));
+        await sleep(delay);
+      }
+    }
+  }
+  function paintDirect(){
+    function st(id, dev, ok){
+      var el = $(id);
+      el.className = "dst " + (ok ? "on" : "off");
+      el.textContent = (ok ? "● " + t("st_conn") + (dev ? ": " + dev : "") : "○ " + t("st_disc"));
+    }
+    st("stUsb", TP.usb && (TP.usb.productName || "USB"), !!(TP.usb && TP.usb.opened && TP.usbIf >= 0));
+    st("stBt", TP.ble && (TP.ble.name || "BLE"), !!(TP.ble && TP.bleChar && TP.ble.gatt && TP.ble.gatt.connected));
+  }
+  async function usbConnect(){
+    if(TP.usb && TP.usb.opened && TP.usbIf >= 0) return;
+    var dev = TP.usb;
+    if(!dev){
+      var filters = TP.usbAll ? [] : [{classCode:7}].concat(USB_VENDORS.map(function(v){ return {vendorId:v}; }));
+      try{ dev = await navigator.usb.requestDevice({filters:filters}); }
+      catch(e){ if(e && e.name === "NotFoundError") TP.usbAll = true; throw e; }
+    }
+    TP.usbIf = -1;
+    if(!dev.opened) await dev.open();
+    if(!dev.configuration) await dev.selectConfiguration(1);
+    var pick = null;
+    dev.configuration.interfaces.forEach(function(inf){
+      inf.alternates.forEach(function(alt){
+        alt.endpoints.forEach(function(ep){
+          if(ep.direction === "out" && ep.type === "bulk"){
+            var pr = alt.interfaceClass === 7 ? 2 : 1;
+            if(!pick || pr > pick.pr) pick = {pr:pr, inf:inf.interfaceNumber, alt:alt.alternateSetting, ep:ep.endpointNumber};
+          }
+        });
+      });
+    });
+    if(!pick){ var er = new Error("no endpoint"); er.name = "NoEndpoint"; throw er; }
+    await dev.claimInterface(pick.inf);
+    if(pick.alt) await dev.selectAlternateInterface(pick.inf, pick.alt);
+    TP.usb = dev; TP.usbOut = pick.ep; TP.usbIf = pick.inf;
+  }
+  async function usbWrite(segs){
+    await sendSegs(segs, function(u){ return TP.usb.transferOut(TP.usbOut, u); }, 256);
+  }
+  async function bleGatt(dev){
+    var server = await dev.gatt.connect(), svcs = await server.getPrimaryServices(), found = null;
+    svcs.sort(function(a, b){
+      var x = BLE_SERVICES.indexOf(a.uuid), y = BLE_SERVICES.indexOf(b.uuid);
+      return (x < 0 ? 99 : x) - (y < 0 ? 99 : y);
+    });
+    for(var i = 0; i < svcs.length && !found; i++){
+      var cs = await svcs[i].getCharacteristics();
+      for(var j = 0; j < cs.length; j++){
+        if(cs[j].properties.writeWithoutResponse || cs[j].properties.write){ found = cs[j]; break; }
+      }
+    }
+    if(!found){ var er = new Error("no writable characteristic"); er.name = "NoWritable"; throw er; }
+    TP.ble = dev; TP.bleChar = found;
+    if(!dev._tpL){ dev._tpL = true; dev.addEventListener("gattserverdisconnected", function(){ TP.bleChar = null; paintDirect(); }); }
+  }
+  async function bleConnect(){
+    if(TP.ble && TP.bleChar && TP.ble.gatt.connected) return;
+    if(TP.ble){ try{ await bleGatt(TP.ble); return; }catch(e){ TP.ble = null; TP.bleChar = null; } }
+    var dev = await navigator.bluetooth.requestDevice({acceptAllDevices:true, optionalServices:BLE_SERVICES});
+    await bleGatt(dev);
+  }
+  async function bleWrite(segs){
+    var ch = TP.bleChar, chunk = 100, fails = 0;
+    for(var s = 0; s < segs.length; s++){
+      var d = segs[s].d, delay = segs[s].r ? 25 : 8, i = 0;
+      while(i < d.length){
+        var u = new Uint8Array(d.slice(i, i + chunk));
+        try{
+          if(ch.writeValueWithoutResponse) await ch.writeValueWithoutResponse(u); else await ch.writeValue(u);
+          i += u.length; fails = 0; await sleep(delay);
+        }catch(e){
+          fails++; if(fails > 4) throw e;
+          chunk = 20; await sleep(80);      // smaller packets + retry the same bytes
+        }
+      }
+    }
+  }
+  async function directPrint(kind){
+    if(TP.busy || !printBill) return;
+    var API = kind === "usb" ? navigator.usb : navigator.bluetooth;
+    if(!API){ setMsg("prMsg", kind === "usb" ? "err_nousb" : "err_nobt", "var(--red)"); return; }
+    TP.busy = true; $("prUsb").disabled = $("prBt").disabled = true;
+    try{
+      setMsg("prMsg", "pr_connecting", "var(--muted)");
+      if(kind === "usb") await usbConnect(); else await bleConnect();
+      paintDirect();
+      setMsg("prMsg", "pr_sending", "var(--muted)");
+      var segs = await buildEscpos(printBill);
+      if(kind === "usb") await usbWrite(segs); else await bleWrite(segs);
+      setMsg("prMsg", "pr_done", "var(--green)");
+    }catch(e){
+      var n = e && e.name, key = "err_fail";
+      if(n === "NotFoundError") key = kind === "usb" ? "err_usbnone" : "err_btnone";
+      else if(n === "NoWritable" || n === "NoEndpoint") key = kind === "usb" ? "err_usbclaim" : "err_btclassic";
+      else if(n === "SecurityError" || n === "NetworkError" || n === "InvalidStateError") key = kind === "usb" ? "err_usbclaim" : "err_btfail";
+      if(kind === "usb" && n !== "NotFoundError"){ try{ if(TP.usb && TP.usb.opened) TP.usb.close(); }catch(x){} TP.usb = null; TP.usbIf = -1; }
+      setMsg("prMsg", key, "var(--red)");
+      try{ console.warn("direct print:", e); }catch(x){}
+    }finally{
+      TP.busy = false; $("prUsb").disabled = $("prBt").disabled = false; paintDirect();
+    }
+  }
+  $("prUsb").onclick = function(){ directPrint("usb"); };
+  $("prBt").onclick = function(){ directPrint("ble"); };
+  try{ if(navigator.usb) navigator.usb.addEventListener("disconnect", function(e){ if(TP.usb && e.device === TP.usb){ TP.usb = null; TP.usbIf = -1; paintDirect(); } }); }catch(e){}
 
   /* ---------- Backup & Restore ---------- */
   function collectData(){
@@ -1863,7 +2151,7 @@
     if(msgState.waMsg) paintMsg("waMsg"); else { $("waMsg").style.color = ""; $("waMsg").textContent = t("wa_hint"); }
     save();   // refreshes the storage note in the new language
     render();
-    renderAll(); paintMsg("billMsg"); paintMsg("itemMsg"); paintMsg("bkMsg"); if(modal.classList.contains("open")) paintUpiMsg();
+    renderAll(); paintMsg("billMsg"); paintMsg("itemMsg"); paintMsg("bkMsg"); paintMsg("prMsg"); paintDirect(); if(modal.classList.contains("open")) paintUpiMsg();
   }
   $("lang").onchange = function(){
     lang = this.value; lsSet(LANG_KEY, lang);
