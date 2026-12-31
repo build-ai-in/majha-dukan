@@ -2,508 +2,194 @@
 <html lang="mr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Majha Dukan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>माझं दुकान | Majha Dukan</title>
+<meta name="description" content="माझं दुकान: मोबाईलवर चालणारं offline बिलिंग, उधारी खातं, UPI QR आणि थर्मल प्रिंट ॲप. Offline billing, udhari khata, UPI QR and thermal printing for small shops.">
 <meta name="theme-color" content="#2563eb">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Majha Dukan">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="application-name" content="Majha Dukan">
+<meta property="og:title" content="माझं दुकान | Majha Dukan">
+<meta property="og:description" content="Offline billing, udhari khata, UPI QR and thermal printing for small shops.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E2%82%B9%3C/text%3E%3C/svg%3E">
 <style>
-  :root{
-    --bg:#f4f6fb; --card:#fff; --ink:#1c2333; --muted:#6b7488; --line:#e4e8f0;
-    --green:#16a34a; --green-bg:#e8f7ee; --red:#dc2626; --red-bg:#fdecec; --blue:#2563eb;
-  }
+  /* ===== Majha Dukan HUB: one page, no libraries, no network calls except normal links ===== */
+  :root{--bg:#f4f6fb;--card:#fff;--ink:#1c2333;--muted:#5d6679;--line:#e4e8f0;--blue:#2563eb;--green:#16a34a;--amber:#b45309;--amber-bg:#fef3c7;--soft:#eaf0ff}
+  @media (prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#131c2f;--ink:#e8edf7;--muted:#9aa6bd;--line:#223049;--blue:#4f8bff;--green:#34d399;--amber:#fbbf24;--amber-bg:#3a2e0a;--soft:#17233d}}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;padding-bottom:40px}
-  .wrap{max-width:480px;margin:0 auto;padding:14px}
-  header{display:flex;justify-content:space-between;align-items:flex-end;margin:6px 2px 12px}
-  header h1{font-size:20px;margin:0;line-height:1.2}
-  header h1 small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
-  #today{font-size:12px;color:var(--muted);text-align:right}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(20,30,60,.04)}
-  .balance{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border:none}
-  .balance .label{font-size:13px;opacity:.85}
-  .balance .amount{font-size:36px;font-weight:800;margin:2px 0 10px;letter-spacing:-.5px}
-  .balance .amount.neg{color:#ffd3d3}
-  .row{display:flex;gap:8px}
-  .pill{flex:1;background:rgba(255,255,255,.14);border-radius:12px;padding:8px 10px;font-size:12px}
-  .pill b{display:block;font-size:16px;margin-top:2px}
-  h2{font-size:15px;margin:0 0 10px}
-  h2 small{color:var(--muted);font-weight:500}
-  label{display:block;font-size:12px;color:var(--muted);margin:8px 0 4px}
-  input[type=text],input[type=number]{width:100%;font-size:17px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none}
-  input:focus{border-color:var(--blue)}
-  .btns{display:flex;gap:8px;margin-top:12px}
-  button{font:inherit;cursor:pointer;border:none;border-radius:12px;padding:13px 10px;font-weight:700;font-size:15px;line-height:1.2}
-  button:active{transform:scale(.98)}
-  .b-in{flex:1;background:var(--green);color:#fff}
-  .b-out{flex:1;background:var(--red);color:#fff}
-  button small{display:block;font-weight:500;font-size:11px;opacity:.9}
-  #msg{font-size:12px;color:var(--red);min-height:16px;margin-top:6px}
-  .tabs{display:flex;gap:6px;margin-bottom:8px}
-  .tab{flex:none;padding:7px 12px;font-size:13px;background:#eef1f7;color:var(--muted);border-radius:999px}
-  .tab.on{background:var(--ink);color:#fff}
-  ul{list-style:none;margin:0;padding:0}
-  li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
-  li:first-child{border-top:none}
-  .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;flex:none}
-  .dot.in{background:var(--green-bg);color:var(--green)}
-  .dot.out{background:var(--red-bg);color:var(--red)}
-  .mid{flex:1;min-width:0}
-  .mid .n{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .mid .t{font-size:11px;color:var(--muted)}
-  .val{font-weight:800;font-size:15px}
-  .val.in{color:var(--green)} .val.out{color:var(--red)}
-  .del{background:#f3f4f8;color:var(--red);padding:6px 9px;font-size:12px;border-radius:9px;font-weight:700;line-height:1.15;text-align:center}
-  .del small{display:block;font-size:9px;font-weight:500;color:var(--muted)}
-  .wa{width:100%;background:#25d366;color:#fff;padding:14px;font-size:16px;margin-top:4px}
-  .wa small{display:block;font-weight:500;font-size:11px;opacity:.95}
-  #waMsg{font-size:12px;color:var(--muted);min-height:16px;margin-top:8px;text-align:center}
-  .empty{text-align:center;color:var(--muted);font-size:13px;padding:14px 0}
-  .clear{background:none;color:var(--muted);font-size:12px;font-weight:600;padding:8px 0;width:100%;margin-top:6px}
-  .clear.sure{color:var(--red)}
-  /* calculator */
-  #disp{background:#0f172a;color:#fff;border-radius:12px;padding:12px 14px;text-align:right;font-size:28px;font-weight:700;min-height:56px;word-break:break-all}
-  #disp small{display:block;font-size:12px;color:#94a3b8;min-height:15px;font-weight:500}
-  .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
-  .keys button{background:#eef1f7;color:var(--ink);padding:14px 0;font-size:19px}
-  .keys .op{background:#dbe5ff;color:var(--blue)}
-  .keys .eq{background:var(--blue);color:#fff}
-  .keys .ac{background:var(--red-bg);color:var(--red)}
-  .use{width:100%;margin-top:8px;background:#fff;border:1.5px solid var(--blue);color:var(--blue);padding:11px}
-  #save-note{font-size:11px;color:var(--muted);text-align:center;margin-top:6px}
-  /* install banner */
-  body.has-banner{padding-top:78px}
-  #install{position:fixed;top:0;left:0;right:0;z-index:50;display:none;padding:max(8px,env(safe-area-inset-top)) 10px 0}
-  #install .box{max-width:480px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(20,30,60,.18);padding:10px 12px;display:flex;align-items:center;gap:10px}
-  #install .ico{width:40px;height:40px;border-radius:10px;flex:none}
-  #install .tx{flex:1;min-width:0;font-size:13px;line-height:1.3}
-  #install .tx b{display:block;font-size:14px}
-  #install .tx span{color:var(--muted);font-size:12px}
-  #install .go{background:var(--blue);color:#fff;padding:9px 12px;font-size:13px;white-space:nowrap}
-  #install .x{background:none;color:var(--muted);font-size:22px;line-height:1;padding:4px 6px}
-  #install .tip{max-width:480px;margin:6px auto 0;background:#0f172a;color:#fff;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.5;display:none}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;line-height:1.5}
+  .wrap{max-width:560px;margin:0 auto;padding:16px 14px 40px}
+  header{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
+  .logo{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+  header h1{font-size:21px;margin:0;line-height:1.2}
+  header p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+  .lang{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+  .lang button{border:0;background:var(--card);color:var(--muted);padding:8px 11px;font-size:13px;font-weight:700;cursor:pointer}
+  .lang button.on{background:var(--blue);color:#fff}
+  .pills{display:flex;gap:8px;margin-bottom:14px;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:5}
+  .pills a{flex:1;text-align:center;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 4px;font-size:13px;font-weight:700}
+  section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;scroll-margin-top:60px}
+  h2{font-size:17px;margin:0 0 4px;display:flex;gap:8px;align-items:center}
+  h2 .tag{font-size:11px;font-weight:800;background:var(--soft);color:var(--blue);border-radius:6px;padding:2px 7px;letter-spacing:.04em}
+  .sub{color:var(--muted);font-size:13.5px;margin:0 0 12px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border-radius:14px;border:0;text-decoration:none;font-size:16px;font-weight:800;padding:12px;cursor:pointer;font-family:inherit}
+  .btn.primary{background:var(--blue);color:#fff}
+  .btn.ghost{background:var(--soft);color:var(--blue)}
+  .btn.off{background:var(--bg);color:var(--muted);border:1px dashed var(--line);cursor:not-allowed;font-weight:700;font-size:14.5px}
+  .row{display:flex;gap:8px;margin-top:8px}.row .btn{flex:1;font-size:14.5px}
+  ul.feat{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:7px}
+  ul.feat li{font-size:14px;padding-left:24px;position:relative}
+  ul.feat li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+  details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:13.5px}
+  summary{font-weight:700;cursor:pointer}
+  ol{margin:8px 0 0;padding-left:20px;color:var(--muted)}
+  .day{border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:10px}
+  .day.active{border-color:var(--green);background:linear-gradient(180deg,rgba(22,163,74,.08),transparent)}
+  .day .top{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+  .day .n{font-weight:800;font-size:15px}
+  .badge{font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;margin-left:auto;white-space:nowrap}
+  .badge.live{background:var(--green);color:#fff}
+  .badge.next{background:var(--amber-bg);color:var(--amber)}
+  .day h3{font-size:15px;margin:2px 0 4px}
+  .day p{margin:0 0 8px;font-size:13.5px;color:var(--muted)}
+  .day ul{margin:0 0 10px;padding-left:18px;font-size:13.5px}
+  .day .btn{min-height:44px;font-size:14.5px}
+  .note{font-size:12px;color:var(--muted);margin-top:10px}
+  footer{text-align:center;font-size:12px;color:var(--muted);margin-top:18px}
+  /* language switch: <span class="mr"> / <span class="en"> pairs. Marathi is default. */
+  html[data-l="mr"] .en,html[data-l="en"] .mr{display:none!important}
 </style>
 </head>
 <body>
-<!-- Install / Add to Home Screen banner -->
-<div id="install" role="dialog" aria-label="Install app">
-  <div class="box">
-    <img class="ico" id="instIcon" alt="" width="40" height="40">
-    <div class="tx"><b>Majha Dukan ॲप इन्स्टॉल करा</b><span id="instSub">होम स्क्रीनवर जोडा / Add to Home Screen</span></div>
-    <button class="go" id="instGo">Install</button>
-    <button class="x" id="instX" aria-label="Close">×</button>
-  </div>
-  <div class="tip" id="instTip"></div>
-</div>
-
 <div class="wrap">
 
   <header>
-    <h1>दुकानाचा हिशोब<small>Daily Shop Expense &amp; Calculator</small></h1>
-    <div id="today"></div>
+    <div class="logo" aria-hidden="true">₹</div>
+    <div>
+      <h1>माझं दुकान</h1>
+      <p><span class="mr">दुकानाचा हिशोब, मोबाईलवर. इंटरनेटशिवाय.</span><span class="en">Your shop's accounts on your phone. Works offline.</span></p>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="lMr" class="on">मराठी</button><button type="button" id="lEn">EN</button>
+    </div>
   </header>
 
-  <!-- Total Balance -->
-  <section class="card balance">
-    <div class="label">एकूण शिल्लक / Total Balance</div>
-    <div class="amount" id="balance">₹0</div>
+  <nav class="pills">
+    <a href="#app"><span class="mr">ॲप</span><span class="en">App</span></a>
+    <a href="#learn"><span class="mr">शिका</span><span class="en">Learn</span></a>
+    <a href="#updates"><span class="mr">अपडेट्स</span><span class="en">Updates</span></a>
+  </nav>
+
+  <!-- ============ A) READY APP ============ -->
+  <section id="app">
+    <h2><span class="tag">APP</span><span class="mr">तयार ॲप</span><span class="en">Ready App</span></h2>
+    <p class="sub"><span class="mr">एकच लिंक. जुना डेटा तसाच राहतो, काहीही पुन्हा टाकावं लागत नाही.</span><span class="en">One link. Your existing data stays as it is, nothing to re-enter.</span></p>
+
+    <a class="btn primary" href="app/"><span class="mr">▶ ॲप उघडा (Live App)</span><span class="en">▶ Open Live App</span></a>
+
+    <!-- APK SLOT: when you have a signed APK, upload it to /app/majha-dukan.apk and replace the
+         <span class="btn off"> below with:
+         <a class="btn ghost" href="app/majha-dukan.apk" download>⬇ APK Download</a> -->
     <div class="row">
-      <div class="pill">आजचे उत्पन्न / Today Income<b id="tin">₹0</b></div>
-      <div class="pill">आजचा खर्च / Today Expense<b id="tout">₹0</b></div>
+      <span class="btn off"><span class="mr">APK लवकरच</span><span class="en">APK coming soon</span></span>
     </div>
+
+    <ul class="feat">
+      <li><span class="mr">बिलिंग + WhatsApp वर बिल शेअर</span><span class="en">Billing + share bills on WhatsApp</span></li>
+      <li><span class="mr">उधारी खातं आणि ग्राहकानुसार स्टेटमेंट</span><span class="en">Udhari khata and customer-wise statement</span></li>
+      <li><span class="mr">रोजचा हिशोब आणि मासिक रिपोर्ट (नफा-मार्जिनसह)</span><span class="en">Daily hisab and monthly report with profit margin</span></li>
+      <li><span class="mr">बिलावर offline UPI QR, दुकानाचा लोगो आणि नाव</span><span class="en">Offline UPI QR, shop logo and name on the bill</span></li>
+      <li><span class="mr">Print / PDF बिल (A4, 2 इंच, 3 इंच) आणि थेट Bluetooth/USB थर्मल प्रिंट</span><span class="en">Print / PDF bill (A4, 2-inch, 3-inch) and direct Bluetooth/USB thermal print</span></li>
+      <li><span class="mr">एका क्लिकमध्ये बॅकअप आणि सुरक्षित Restore</span><span class="en">One-click backup and safe restore</span></li>
+      <li><span class="mr">मराठी / हिंदी / English आणि Dark Mode</span><span class="en">Marathi / Hindi / English and Dark Mode</span></li>
+    </ul>
+
+    <details>
+      <summary><span class="mr">फोनवर ॲपसारखं इन्स्टॉल कसं करायचं?</span><span class="en">How to install it like an app?</span></summary>
+      <ol>
+        <li><span class="mr">Chrome मध्ये "ॲप उघडा" दाबा.</span><span class="en">Tap "Open Live App" in Chrome.</span></li>
+        <li><span class="mr">वरचा ⋮ मेनू → "Add to Home screen" / "Install app".</span><span class="en">Top ⋮ menu → "Add to Home screen" / "Install app".</span></li>
+        <li><span class="mr">नंतर आठवड्यातून एकदा ॲपमधून बॅकअप घ्या.</span><span class="en">Then take a backup from the app once a week.</span></li>
+      </ol>
+    </details>
+    <p class="note"><span class="mr">तुमचा डेटा फक्त तुमच्या फोनमध्ये राहतो. आम्ही तो कुठेही पाठवत नाही.</span><span class="en">Your data stays only on your phone. We never send it anywhere.</span></p>
   </section>
 
-  <!-- Add entry -->
-  <section class="card">
-    <h2>नवी नोंद <small>/ New Entry</small></h2>
-    <label for="name">तपशील / Item (उदा. चहा, विक्री)</label>
-    <input id="name" type="text" placeholder="चहा / Tea" autocomplete="off">
-    <label for="amt">रक्कम / Amount (₹)</label>
-    <input id="amt" type="number" inputmode="decimal" placeholder="0" min="0">
-    <div class="btns">
-      <button class="b-in" id="addIn">+ उत्पन्न जोडा<small>Add Income</small></button>
-      <button class="b-out" id="addOut">− खर्च जोडा<small>Add Expense</small></button>
+  <!-- ============ B) LEARN ============ -->
+  <section id="learn">
+    <h2><span class="tag">LEARN</span><span class="mr">ॲप बनवायला शिका</span><span class="en">Learn to build apps</span></h2>
+    <p class="sub"><span class="mr">हे ॲप AI वापरून बनवलं आहे. तुम्हीही शिका: शून्यापासून, मराठीत, मोबाईलवर. 365 Days AI Challenge मध्ये रोज एक नवीन ॲप किंवा वेबसाईट.</span><span class="en">This app was built with AI. Learn it too: from zero, in Marathi, on your phone. The 365 Days AI Challenge: one new app or website every day.</span></p>
+    <!-- Learn links: change the two URLs below if the channel handle changes -->
+    <div class="row">
+      <a class="btn primary" href="https://www.youtube.com/@build.ai.in" target="_blank" rel="noopener">▶ YouTube</a>
+      <a class="btn ghost" href="https://www.instagram.com/build.ai.in/" target="_blank" rel="noopener">Instagram</a>
     </div>
-    <div id="msg"></div>
+    <p class="note">@build.ai.in</p>
   </section>
 
-  <!-- List -->
-  <section class="card">
-    <h2>नोंदी <small>/ Entries</small></h2>
-    <div class="tabs">
-      <button class="tab on" id="tabToday">आज / Today</button>
-      <button class="tab" id="tabAll">सर्व / All</button>
+  <!-- ============ C) LIVE FEATURE UPDATES ============
+       HOW TO ADD "DAY 13+": copy the commented template at the bottom of this section, paste it
+       ABOVE the Day 12 card (newest first), set the day number, change the Day 11/12 badges. -->
+  <section id="updates">
+    <h2><span class="tag">UPDATES</span><span class="mr">लाइव्ह फीचर अपडेट्स</span><span class="en">Live feature updates</span></h2>
+    <p class="sub"><span class="mr">रोज एक नवीन फीचर, त्याच लिंकवर.</span><span class="en">One new feature a day, on the same link.</span></p>
+
+    <!-- (Day 13+ cards go here, newest on top) -->
+
+    <!-- ---- Day 12 ---- -->
+    <div class="day">
+      <div class="top"><span class="n">Day 12</span><span class="badge next"><span class="mr">पुढचं · तयार</span><span class="en">NEXT · READY</span></span></div>
+      <h3><span class="mr">2 इंच / 3 इंच Bluetooth थर्मल प्रिंटर: वेगवान बिल</span><span class="en">2-inch / 3-inch Bluetooth thermal printer: fast bills</span></h3>
+      <p><span class="mr">लोगो न छापता, दुकानाचं नाव bold अक्षरात फक्त text मध्ये. बिल स्पष्ट आणि वेगवान.</span><span class="en">Text-only bold store name, no blurry logo. A sharp bill, printed fast.</span></p>
+      <ul>
+        <li><span class="mr">58mm (2 इंच) आणि 80mm (3 इंच) निवडता येतं</span><span class="en">Choose 58mm (2-inch) or 80mm (3-inch)</span></li>
+        <li><span class="mr">पहिल्यांदा प्रिंटर निवडा, नंतर एका टॅपमध्ये प्रिंट</span><span class="en">Pick the printer once, then print in one tap</span></li>
+        <li><span class="mr">हवं असेल तर लोगो ऐच्छिक</span><span class="en">Logo is optional if you want it</span></li>
+      </ul>
+      <a class="btn ghost" href="app/#bill"><span class="mr">बिल बनवून प्रिंट करून बघा</span><span class="en">Make a bill and try printing</span></a>
     </div>
-    <ul id="list"></ul>
-    <button class="clear" id="clear">सर्व नोंदी पुसा / Clear all</button>
-  </section>
 
-  <!-- WhatsApp share -->
-  <section class="card">
-    <h2>WhatsApp वर पाठवा <small>/ Share Summary</small></h2>
-    <label for="waNum">WhatsApp नंबर (ऐच्छिक) / Number, देश कोडसह (उदा. 919876543210)</label>
-    <input id="waNum" type="text" inputmode="numeric" placeholder="919876543210" autocomplete="off">
-    <div class="btns">
-      <button class="wa" id="share">WhatsApp वर शेअर करा<small>Share on WhatsApp</small></button>
+    <!-- ---- Day 11 ---- -->
+    <div class="day active">
+      <div class="top"><span class="n">Day 11</span><span class="badge live"><span class="mr">आत्ता चालू</span><span class="en">ACTIVE NOW</span></span></div>
+      <h3><span class="mr">1-क्लिक ग्राहक स्टेटमेंट</span><span class="en">1-Click Customer Statement</span></h3>
+      <p><span class="mr">ग्राहक निवडा आणि तारखेनुसार वस्तू, जमा रक्कम आणि अचूक बाकी एका स्वच्छ पानावर मिळवा.</span><span class="en">Select a customer and get date-wise items, amount paid and the exact pending balance on one clean page.</span></p>
+      <ul>
+        <li><span class="mr">PDF म्हणून सेव्ह (Print → Save as PDF) आणि WhatsApp वर शेअर</span><span class="en">Save as PDF (Print → Save as PDF) and share on WhatsApp</span></li>
+        <li><span class="mr">बाकी रकमेचा UPI QR त्याच पानावर</span><span class="en">UPI QR for the pending amount on the same page</span></li>
+        <li><span class="mr">"सगळी उधारी जमा झाली" एका बटणात</span><span class="en">"Mark all udhari paid" in one button</span></li>
+      </ul>
+      <a class="btn primary" href="app/#customers"><span class="mr">▶ ग्राहक टॅब उघडा</span><span class="en">▶ Open Customers tab</span></a>
     </div>
-    <div id="waMsg">नंबर रिकामा ठेवल्यास तुम्ही कोणाला पाठवायचं ते निवडू शकता.</div>
+
+    <!-- TEMPLATE for the next day (remove the comment markers to use):
+    <div class="day">
+      <div class="top"><span class="n">Day 13</span><span class="badge next"><span class="mr">पुढचं</span><span class="en">NEXT</span></span></div>
+      <h3><span class="mr">मराठी शीर्षक</span><span class="en">English title</span></h3>
+      <p><span class="mr">एका ओळीत वर्णन</span><span class="en">One-line description</span></p>
+      <a class="btn ghost" href="app/#customers">...</a>   (app/#<tab name> opens that tab)
+    </div>
+    -->
   </section>
 
-  <!-- Calculator -->
-  <section class="card">
-    <h2>कॅल्क्युलेटर <small>/ Calculator</small></h2>
-    <div id="disp"><small id="expr"></small><span id="val">0</span></div>
-    <div class="keys" id="keys"></div>
-    <button class="use" id="use">ही रक्कम वापरा / Use as amount</button>
-  </section>
-
-  <div id="save-note"></div>
+  <footer>
+    <div>Majha Dukan · Master Build</div>
+    <div>@build.ai.in</div>
+  </footer>
 </div>
 
 <script>
+/* Language switch only (mr / en). Saved under "hub_lang" so it never touches the app's data. */
 (function(){
-  var KEY = "shop_ledger_v1";
-  var memoryOnly = false;
-  var entries = [];
-
-  /* ---------- storage (safe) ---------- */
-  function load(){
-    try{
-      var raw = localStorage.getItem(KEY);
-      entries = raw ? JSON.parse(raw) : [];
-      if(!Array.isArray(entries)) entries = [];
-    }catch(e){ memoryOnly = true; entries = []; }
+  var h = document.documentElement, l = "mr";
+  try{ l = localStorage.getItem("hub_lang") || "mr"; }catch(e){}
+  function set(x){
+    l = x === "en" ? "en" : "mr"; h.setAttribute("data-l", l); h.lang = l;
+    document.getElementById("lMr").className = l === "mr" ? "on" : "";
+    document.getElementById("lEn").className = l === "en" ? "on" : "";
+    try{ localStorage.setItem("hub_lang", l); }catch(e){}
   }
-  function save(){
-    try{ localStorage.setItem(KEY, JSON.stringify(entries)); }
-    catch(e){ memoryOnly = true; }
-    document.getElementById("save-note").textContent = memoryOnly
-      ? "टीप: या स्क्रीनवर डेटा कायम सेव्ह होणार नाही / Data will not be saved here."
-      : "";
-  }
-
-  /* ---------- helpers ---------- */
-  function $(id){ return document.getElementById(id); }
-  function rupee(n){
-    var neg = n < 0;
-    var s = Math.abs(n).toLocaleString("en-IN", {maximumFractionDigits:2});
-    return (neg ? "−" : "") + "₹" + s;
-  }
-  function dayKey(d){
-    var y = d.getFullYear(), m = ("0"+(d.getMonth()+1)).slice(-2), dd = ("0"+d.getDate()).slice(-2);
-    return y+"-"+m+"-"+dd;
-  }
-  function esc(s){
-    return String(s).replace(/[&<>"']/g,function(c){
-      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
-    });
-  }
-  var showAll = false, clearArmed = false, clearTimer = null;
-
-  /* ---------- render ---------- */
-  function render(){
-    var today = dayKey(new Date());
-    var inAll=0, outAll=0, inToday=0, outToday=0;
-    entries.forEach(function(e){
-      if(e.type==="in"){ inAll+=e.amt; if(e.day===today) inToday+=e.amt; }
-      else { outAll+=e.amt; if(e.day===today) outToday+=e.amt; }
-    });
-    var bal = inAll - outAll;
-    var b = $("balance");
-    b.textContent = rupee(bal);
-    b.className = "amount" + (bal<0 ? " neg" : "");
-    $("tin").textContent = rupee(inToday);
-    $("tout").textContent = rupee(outToday);
-
-    var rows = entries.filter(function(e){ return showAll || e.day===today; }).slice().reverse();
-    var ul = $("list");
-    if(!rows.length){
-      ul.innerHTML = '<li class="empty" style="display:block;border:none">' +
-        (showAll ? "अजून नोंद नाही / No entries yet" : "आज अजून नोंद नाही / No entries today") + "</li>";
-    }else{
-      ul.innerHTML = rows.map(function(e){
-        var sign = e.type==="in" ? "+" : "−";
-        var cls = e.type;
-        var when = e.day===today ? e.time : (e.day + " " + e.time);
-        return '<li>' +
-          '<div class="dot '+cls+'">'+sign+'</div>' +
-          '<div class="mid"><div class="n">'+esc(e.name)+'</div><div class="t">'+esc(when)+'</div></div>' +
-          '<div class="val '+cls+'">'+sign+rupee(e.amt).replace("−","")+'</div>' +
-          '<button class="del" data-id="'+e.id+'" aria-label="Delete">हटवा<small>Delete</small></button>' +
-        '</li>';
-      }).join("");
-    }
-    $("tabToday").className = "tab" + (showAll ? "" : " on");
-    $("tabAll").className = "tab" + (showAll ? " on" : "");
-  }
-
-  /* ---------- add entry ---------- */
-  function add(type){
-    var name = $("name").value.trim();
-    var amt = parseFloat($("amt").value);
-    var msg = $("msg");
-    if(!(amt > 0)){ msg.textContent = "कृपया योग्य रक्कम टाका / Enter a valid amount"; $("amt").focus(); return; }
-    if(!name) name = (type==="in" ? "उत्पन्न / Income" : "खर्च / Expense");
-    msg.textContent = "";
-    var now = new Date();
-    entries.push({
-      id: now.getTime() + "" + Math.floor(Math.random()*1000),
-      type: type, name: name, amt: Math.round(amt*100)/100,
-      day: dayKey(now),
-      time: ("0"+now.getHours()).slice(-2)+":"+("0"+now.getMinutes()).slice(-2)
-    });
-    save();
-    $("name").value = ""; $("amt").value = "";
-    render();
-  }
-  $("addIn").onclick = function(){ add("in"); };
-  $("addOut").onclick = function(){ add("out"); };
-  $("amt").addEventListener("keydown", function(e){ if(e.key==="Enter") add("out"); });
-
-  /* ---------- list actions ---------- */
-  $("list").addEventListener("click", function(e){
-    var btn = e.target.closest ? e.target.closest("button[data-id]") : null;
-    var id = btn && btn.getAttribute("data-id");
-    if(!id) return;
-    entries = entries.filter(function(x){ return x.id !== id; });
-    save(); render();
-  });
-  $("tabToday").onclick = function(){ showAll = false; render(); };
-  $("tabAll").onclick = function(){ showAll = true; render(); };
-
-  $("clear").onclick = function(){
-    var btn = $("clear");
-    if(!clearArmed){
-      clearArmed = true;
-      btn.classList.add("sure");
-      btn.textContent = "खात्री आहे? पुन्हा दाबा / Tap again to confirm";
-      clearTimer = setTimeout(reset, 3500);
-    }else{
-      entries = []; save(); render(); reset();
-    }
-    function reset(){
-      clearArmed = false; clearTimeout(clearTimer);
-      btn.classList.remove("sure");
-      btn.textContent = "सर्व नोंदी पुसा / Clear all";
-    }
-  };
-
-  /* ---------- WhatsApp share ---------- */
-  var NUM_KEY = "shop_ledger_wa_number";
-  try{ $("waNum").value = localStorage.getItem(NUM_KEY) || ""; }catch(e){}
-
-  function buildSummary(){
-    var now = new Date(), today = dayKey(now);
-    var todays = entries.filter(function(e){ return e.day===today; });
-    var inT=0, outT=0, inAll=0, outAll=0;
-    entries.forEach(function(e){
-      if(e.type==="in") inAll+=e.amt; else outAll+=e.amt;
-    });
-    todays.forEach(function(e){
-      if(e.type==="in") inT+=e.amt; else outT+=e.amt;
-    });
-    var dateStr = ("0"+now.getDate()).slice(-2)+"-"+("0"+(now.getMonth()+1)).slice(-2)+"-"+now.getFullYear();
-    var L = [];
-    L.push("*दुकानाचा हिशोब / Shop Ledger*");
-    L.push("तारीख / Date: " + dateStr);
-    L.push("------------------------");
-    L.push("उत्पन्न / Income: " + rupee(inT));
-    L.push("खर्च / Expense: " + rupee(outT));
-    L.push("*आजची शिल्लक / Net Balance: " + rupee(inT-outT) + "*");
-    L.push("------------------------");
-    L.push("नोंदी / Entries:");
-    todays.forEach(function(e,i){
-      L.push((i+1)+". "+(e.type==="in"?"+":"−")+" "+e.name+" – "+rupee(e.amt).replace("−","")+" ("+e.time+")");
-    });
-    L.push("------------------------");
-    L.push("एकूण शिल्लक / Total Balance: " + rupee(inAll-outAll));
-    return {text:L.join("\n"), count:todays.length};
-  }
-
-  $("share").onclick = function(){
-    var msg = $("waMsg");
-    var s = buildSummary();
-    if(!s.count){ msg.style.color = "#dc2626"; msg.textContent = "आज अजून नोंद नाही / No entries today to share"; return; }
-    var num = $("waNum").value.replace(/\D/g,"");
-    try{ localStorage.setItem(NUM_KEY, num); }catch(e){}
-    var url = "https://wa.me/" + num + "?text=" + encodeURIComponent(s.text);
-    msg.style.color = "#6b7488";
-    msg.textContent = "WhatsApp उघडत आहे… / Opening WhatsApp…";
-    var w = null;
-    try{ w = window.open(url, "_blank"); }catch(e){}
-    if(!w){ window.location.href = url; }
-  };
-
-  /* ---------- calculator ---------- */
-  var cur = "0", prev = null, op = null, fresh = true;
-  var layout = [
-    ["AC","ac"],["⌫","op"],["%","op"],["÷","op"],
-    ["7"],["8"],["9"],["×","op"],
-    ["4"],["5"],["6"],["−","op"],
-    ["1"],["2"],["3"],["+","op"],
-    ["0"],["."],["=","eq"],["00"]
-  ];
-  var keys = $("keys");
-  keys.innerHTML = layout.map(function(k){
-    return '<button class="'+(k[1]||"")+'" data-k="'+k[0]+'">'+k[0]+'</button>';
-  }).join("");
-
-  function compute(a, b, o){
-    switch(o){
-      case "+": return a+b;
-      case "−": return a-b;
-      case "×": return a*b;
-      case "÷": return b===0 ? NaN : a/b;
-    }
-    return b;
-  }
-  function fmt(n){
-    if(!isFinite(n)) return "Error";
-    return String(Math.round(n*1e8)/1e8);
-  }
-  function show(){
-    $("val").textContent = cur;
-    $("expr").textContent = (prev!==null && op) ? (prev + " " + op) : "";
-  }
-  keys.addEventListener("click", function(e){
-    var k = e.target.getAttribute && e.target.getAttribute("data-k");
-    if(k===null || k===undefined) return;
-    if(cur==="Error" && k!=="AC"){ cur="0"; fresh=true; }
-    if(/^[0-9]$/.test(k) || k==="00"){
-      if(fresh){ cur = (k==="00") ? "0" : k; fresh=false; }
-      else if(cur.replace(/[-.]/g,"").length < 14){ cur = (cur==="0") ? (k==="00"?"0":k) : cur+k; }
-    }else if(k==="."){
-      if(fresh){ cur="0."; fresh=false; }
-      else if(cur.indexOf(".")<0) cur += ".";
-    }else if(k==="AC"){
-      cur="0"; prev=null; op=null; fresh=true;
-    }else if(k==="⌫"){
-      if(!fresh){ cur = cur.length>1 ? cur.slice(0,-1) : "0"; if(cur==="-") cur="0"; }
-    }else if(k==="%"){
-      cur = fmt(parseFloat(cur)/100); fresh=true;
-    }else if(k==="="){
-      if(op!==null && prev!==null){
-        cur = fmt(compute(prev, parseFloat(cur), op));
-        prev=null; op=null; fresh=true;
-      }
-    }else{ /* + − × ÷ */
-      var v = parseFloat(cur);
-      if(op!==null && prev!==null && !fresh){
-        v = compute(prev, v, op); cur = fmt(v);
-      }
-      prev = v; op = k; fresh = true;
-    }
-    show();
-  });
-  $("use").onclick = function(){
-    var v = parseFloat(cur);
-    if(isFinite(v) && v>0){ $("amt").value = v; window.scrollTo({top:0,behavior:"smooth"}); $("amt").focus(); }
-  };
-
-  /* ---------- install as app (Add to Home Screen) ---------- */
-  function makeIcon(size){
-    try{
-      var c = document.createElement("canvas"); c.width = c.height = size;
-      var g = c.getContext("2d");
-      g.fillStyle = "#2563eb";
-      var r = size*0.22; g.beginPath();
-      g.moveTo(r,0); g.lineTo(size-r,0); g.quadraticCurveTo(size,0,size,r);
-      g.lineTo(size,size-r); g.quadraticCurveTo(size,size,size-r,size);
-      g.lineTo(r,size); g.quadraticCurveTo(0,size,0,size-r);
-      g.lineTo(0,r); g.quadraticCurveTo(0,0,r,0); g.closePath(); g.fill();
-      g.fillStyle = "#fff"; g.font = "bold "+Math.round(size*0.62)+"px sans-serif";
-      g.textAlign = "center"; g.textBaseline = "middle";
-      g.fillText("₹", size/2, size/2 + size*0.04);
-      return c.toDataURL("image/png");
-    }catch(e){ return ""; }
-  }
-  var icon192 = makeIcon(192), icon512 = makeIcon(512), icon180 = makeIcon(180);
-  if(icon192){ $("instIcon").src = icon192; }
-  try{
-    if(icon180){
-      var at = document.createElement("link"); at.rel = "apple-touch-icon"; at.href = icon180;
-      document.head.appendChild(at);
-    }
-    if(icon192 && icon512 && /^https?:$/.test(location.protocol)){
-      var manifest = {
-        name: "Majha Dukan – माझी दुकान", short_name: "Majha Dukan", lang: "mr",
-        start_url: location.href.split("#")[0], display: "standalone",
-        background_color: "#f4f6fb", theme_color: "#2563eb",
-        icons: [
-          {src: icon192, sizes: "192x192", type: "image/png", purpose: "any"},
-          {src: icon512, sizes: "512x512", type: "image/png", purpose: "any"}
-        ]
-      };
-      var ml = document.createElement("link"); ml.rel = "manifest";
-      ml.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], {type:"application/manifest+json"}));
-      document.head.appendChild(ml);
-    }
-  }catch(e){}
-
-  var banner = $("install"), tip = $("instTip"), deferred = null;
-  var ua = navigator.userAgent || "";
-  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  var isAndroid = /Android/i.test(ua);
-  var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
-  var DISMISS_KEY = "shop_ledger_install_dismissed";
-
-  function dismissedRecently(){
-    try{
-      var t = parseInt(localStorage.getItem(DISMISS_KEY) || "0", 10);
-      return t && (Date.now() - t) < 7*24*3600*1000;   // hide for 7 days
-    }catch(e){ return false; }
-  }
-  function showBanner(){
-    banner.style.display = "block"; document.body.classList.add("has-banner");
-  }
-  function hideBanner(remember){
-    banner.style.display = "none"; tip.style.display = "none";
-    document.body.classList.remove("has-banner");
-    if(remember){ try{ localStorage.setItem(DISMISS_KEY, String(Date.now())); }catch(e){} }
-  }
-  function showTip(html){ tip.innerHTML = html; tip.style.display = "block"; }
-
-  if(!standalone && !dismissedRecently()){
-    if(isIOS){
-      $("instGo").style.display = "none";
-      $("instSub").textContent = "";
-      showTip("iPhone: Safari मध्ये <b>Share ⬆</b> → <b>Add to Home Screen</b> दाबा / Tap Share → Add to Home Screen");
-    }
-    showBanner();
-  }
-
-  window.addEventListener("beforeinstallprompt", function(e){
-    e.preventDefault(); deferred = e;
-    if(!standalone && !dismissedRecently() && !isIOS){ showBanner(); }
-  });
-  window.addEventListener("appinstalled", function(){ deferred = null; hideBanner(false); });
-
-  $("instGo").onclick = function(){
-    if(deferred){
-      deferred.prompt();
-      deferred.userChoice.then(function(){ deferred = null; hideBanner(false); }).catch(function(){});
-      return;
-    }
-    if(isAndroid){
-      showTip("1) Chrome चा <b>⋮</b> मेनू दाबा / Tap the ⋮ menu<br>2) <b>Add to Home screen</b> निवडा / Choose Add to Home screen");
-    }else{
-      showTip("ब्राउझर मेनू → <b>Install app</b> किंवा <b>Add to Home screen</b> / Browser menu → Install app");
-    }
-  };
-  $("instX").onclick = function(){ hideBanner(true); };
-
-  /* ---------- start ---------- */
-  var d = new Date();
-  $("today").textContent = d.toLocaleDateString("mr-IN",{day:"numeric",month:"short",year:"numeric"});
-  // ask the browser to keep this site's data (helps prevent automatic clean-up)
-  try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
-  // save again whenever the page is hidden/closed
-  window.addEventListener("pagehide", save);
-  document.addEventListener("visibilitychange", function(){ if(document.hidden) save(); });
-  load(); save(); render(); show();
+  document.getElementById("lMr").onclick = function(){ set("mr"); };
+  document.getElementById("lEn").onclick = function(){ set("en"); };
+  set(l);
 })();
 </script>
 </body>
