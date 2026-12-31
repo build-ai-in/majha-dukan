@@ -1,5 +1,10 @@
 {
   "config": {
+    "siteTitle": "रोज एक पाऊल, स्वतःचं App",
+    "siteSubtitle": "Tushar Raut सोबत सोप्या मराठीत AI शिका. पहिली सिरीज: माझं दुकान App, 50 दिवसांत पूर्ण Offline दुकान App.",
+    "apkUrl": "",
+    "apkVersion": "",
+    "fullVideoUrl": "",
     "unlock": {
       "anchorDay": 9,
       "anchorTime": "2026-12-31T18:00:00+05:30",

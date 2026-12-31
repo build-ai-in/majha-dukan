@@ -10,8 +10,8 @@
   <meta property="og:title" content="365-Day AI Challenge | @build.ai.in">
   <meta property="og:description" content="रोज संध्याकाळी 6:00 वाजता एक नवीन दिवस अनलॉक. पहिली सिरीज: माझं दुकान App.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23131c31'/%3E%3Cpath d='M8 14l2-6h12l2 6v10H8z' fill='%2338bdf8'/%3E%3Cpath d='M13 17h6v7h-6z' fill='%23fb923c'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="app.js?v=2" defer></script>
 </head>
 <body>
   <!-- Icon sprite -->
@@ -21,12 +21,14 @@
     <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M14 22v-8h3l.5-3.5H14V8.3c0-1 .4-1.8 1.9-1.8h1.8V3.3C17.300 3.200 16.300 3 15.200 3 12.300 3 10.400 4.700 10.400 7.800v2.700H7.300V14h3.100v8z"/></symbol>
   </svg>
 
-  <div id="admin-banner" class="admin-banner" hidden>🔑 Admin Preview Mode Active</div>
+  <div id="admin-banner" class="admin-banner" hidden>🔑 Admin Edit Mode Active</div>
 
   <header class="hero wrap">
     <p class="brand"><b>@build.ai.in</b> • 365-Day AI Challenge</p>
     <h1>रोज एक पाऊल, <span>स्वतःचं App</span></h1>
     <p class="intro">Tushar Raut सोबत सोप्या मराठीत AI शिका. पहिली सिरीज: <strong>माझं दुकान App</strong>, 50 दिवसांत पूर्ण Offline दुकान App.</p>
+
+    <div class="cta" id="cta" hidden></div>
 
     <nav class="socials" aria-label="Social media">
       <a class="btn" data-social="instagram" href="https://www.instagram.com/build.ai.in/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg><span>Instagram<small>Follow</small></span></a>
