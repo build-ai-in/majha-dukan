@@ -1,0 +1,69 @@
+{
+  "config": {
+    "unlock": {
+      "anchorDay": 9,
+      "anchorTime": "2026-12-31T18:00:00+05:30",
+      "intervalHours": 24
+    },
+    "socials": {
+      "instagram": "https://www.instagram.com/build.ai.in?jplx=dGVtMnV3a3Jqd3Fw",
+      "youtube": "https://youtube.com/@build_ai_in?si=YodmD15T-kGVCrZh",
+      "facebook": "https://www.facebook.com/share/1CaEwsnLxc/"
+    },
+    "series": {
+      "dukan": "माझं दुकान App"
+    }
+  },
+  "days": [
+    { "day": 1, "series": "dukan", "title": "Challenge सुरुवात & प्रोजेक्ट सेटअप", "description": "AI च्या मदतीने दुकान App चा पाया तयार करा: आयडिया, फीचर लिस्ट आणि पहिली फाईल.", "tags": ["Setup", "AI Prompt"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 2, "series": "dukan", "title": "होम स्क्रीन UI डिझाइन", "description": "मोबाईलवर सहज वापरता येईल अशी स्वच्छ होम स्क्रीन आणि मोठी बटणं.", "tags": ["UI", "Design"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 3, "series": "dukan", "title": "प्रॉडक्ट ॲड करण्याचा फॉर्म", "description": "नाव, किंमत आणि युनिट टाकून नवीन प्रॉडक्ट सेव्ह करा.", "tags": ["Product", "Form"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 4, "series": "dukan", "title": "Offline डेटा स्टोरेज", "description": "इंटरनेट नसतानाही दुकानाचा डेटा फोनमध्येच सेव्ह ठेवा.", "tags": ["Offline", "Storage"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 5, "series": "dukan", "title": "कस्टमर लिस्ट & मोबाईल नंबर", "description": "प्रत्येक ग्राहकाचं नाव आणि नंबर एका जागी, लगेच शोधता येईल असं.", "tags": ["Customer", "Contacts"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 6, "series": "dukan", "title": "पहिलं बिल तयार करा", "description": "प्रॉडक्ट निवडा, संख्या टाका आणि एकूण रक्कम आपोआप मिळवा.", "tags": ["Billing", "Total"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 7, "series": "dukan", "title": "रोख & उधारी नोंद", "description": "बिल रोख आहे की उधार, हे नोंदवा आणि बाकी रक्कम लक्षात ठेवा.", "tags": ["Billing", "Udhari", "Cash"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 8, "series": "dukan", "title": "बिल हिस्टरी", "description": "आधीची सर्व बिलं तारखेनुसार बघा आणि पुन्हा उघडा.", "tags": ["Billing", "History"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 9, "series": "dukan", "title": "Offline दुकान App डेमो", "description": "आतापर्यंत तयार झालेल्या App चा पूर्ण डेमो, इंटरनेट बंद करून.", "tags": ["Offline", "Demo"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 10, "series": "dukan", "title": "नवीन ॲप अपडेट & प्रॉडक्ट लिस्ट", "description": "App चं नवीन अपडेट आणि सर्व प्रॉडक्ट एकाच लिस्टमध्ये.", "tags": ["Update", "Product List"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 11, "series": "dukan", "title": "कस्टमर स्टेटमेंट (PDF)", "description": "ग्राहकाचा पूर्ण हिशोब PDF मध्ये तयार करा आणि शेअर करा.", "tags": ["PDF", "Customer", "Statement"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 12, "series": "dukan", "title": "1-Click WhatsApp Reminder", "description": "उधारीची आठवण एका क्लिकवर ग्राहकाच्या WhatsApp वर पाठवा.", "tags": ["WhatsApp", "Udhari", "Reminder"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 13, "series": "dukan", "title": "Inventory: स्टॉक एंट्री", "description": "दुकानात आलेला माल नोंदवा आणि सध्याचा स्टॉक बघा.", "tags": ["Inventory", "Stock"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 14, "series": "dukan", "title": "बिलासोबत स्टॉक आपोआप कमी", "description": "बिल सेव्ह होताच विकलेला माल स्टॉकमधून वजा होईल.", "tags": ["Inventory", "Billing", "Auto"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 15, "series": "dukan", "title": "Low Stock Alert", "description": "माल संपण्याआधीच सूचना मिळवा आणि वेळेवर ऑर्डर द्या.", "tags": ["Low Stock", "Alert", "Inventory"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 16, "series": "dukan", "title": "प्रॉडक्ट कॅटेगरी & फिल्टर", "description": "किराणा, स्टेशनरी, कॉस्मेटिक्स: प्रॉडक्ट गटांमध्ये लावा.", "tags": ["Category", "Filter", "Product"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 17, "series": "dukan", "title": "झटपट प्रॉडक्ट सर्च", "description": "दोन अक्षरं टाइप करा आणि हवं ते प्रॉडक्ट लगेच बिलात घ्या.", "tags": ["Search", "Product"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 18, "series": "dukan", "title": "प्रॉडक्ट फोटो", "description": "कॅमेऱ्यातून फोटो काढून प्रॉडक्टला जोडा, तोही Offline.", "tags": ["Photo", "Camera", "Product"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 19, "series": "dukan", "title": "दुकान प्रोफाइल & लोगो", "description": "दुकानाचं नाव, पत्ता आणि लोगो प्रत्येक बिलावर दाखवा.", "tags": ["Profile", "Logo", "Settings"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 20, "series": "dukan", "title": "Non-GST बिल फॉरमॅट", "description": "छोट्या दुकानासाठी साधं आणि स्वच्छ बिल.", "tags": ["Non-GST", "Billing", "Invoice"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 21, "series": "dukan", "title": "GST बिल: CGST & SGST", "description": "GSTIN, HSN कोड आणि टॅक्सची विभागणी असलेलं बिल.", "tags": ["GST", "Tax", "Invoice"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 22, "series": "dukan", "title": "डिस्काउंट & राउंड ऑफ", "description": "टक्केवारी किंवा रकमेत सूट द्या आणि बिल पूर्ण रुपयात आणा.", "tags": ["Discount", "Billing"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 23, "series": "dukan", "title": "बिल PDF & WhatsApp शेअर", "description": "बिलाची PDF बनवा आणि थेट ग्राहकाला पाठवा.", "tags": ["PDF", "WhatsApp", "Billing"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 24, "series": "dukan", "title": "बिलावर UPI QR कोड", "description": "रक्कम आधीच भरलेला QR दाखवा, ग्राहक फक्त स्कॅन करेल.", "tags": ["UPI", "QR", "Payment"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 25, "series": "dukan", "title": "App अर्ध्यावर: पूर्ण रिव्ह्यू", "description": "25 दिवसांत तयार झालेली सर्व फीचर्स एका व्हिडिओमध्ये.", "tags": ["Review", "Demo"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 26, "series": "dukan", "title": "Thermal Printer जोडणी (Bluetooth)", "description": "फोनला Bluetooth प्रिंटर जोडा आणि टेस्ट प्रिंट काढा.", "tags": ["Printer", "Thermal", "Bluetooth"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 27, "series": "dukan", "title": "58mm पावती प्रिंट", "description": "छोट्या 58mm पेपरवर नीट बसणारी पावती.", "tags": ["Printer", "Thermal", "58mm"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 28, "series": "dukan", "title": "80mm बिल प्रिंट", "description": "मोठ्या 80mm पेपरसाठी लोगो आणि GST सह बिल.", "tags": ["Printer", "Thermal", "80mm"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 29, "series": "dukan", "title": "Barcode Scan करून बिल", "description": "फोनच्या कॅमेऱ्याने स्कॅन करा, प्रॉडक्ट थेट बिलात.", "tags": ["Barcode", "Scan", "Billing"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 30, "series": "dukan", "title": "स्वतःचे Barcode लेबल बनवा", "description": "सुट्या मालासाठी बारकोड तयार करा आणि प्रिंट करा.", "tags": ["Barcode", "Label", "Printer"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 31, "series": "dukan", "title": "Daily Sales Report", "description": "आजची विक्री, रोख, UPI आणि उधारी एका स्क्रीनवर.", "tags": ["Report", "Sales", "Daily"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 32, "series": "dukan", "title": "मासिक विक्री चार्ट", "description": "कोणत्या दिवशी जास्त विक्री झाली, ते चार्टमध्ये बघा.", "tags": ["Report", "Chart", "Monthly"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 33, "series": "dukan", "title": "नफा-तोटा रिपोर्ट", "description": "खरेदी आणि विक्री किंमतीवरून खरा नफा समजून घ्या.", "tags": ["Profit", "Loss", "Report"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 34, "series": "dukan", "title": "दुकान खर्च नोंद", "description": "भाडं, वीज बिल, पगार: रोजचे खर्च नोंदवा.", "tags": ["Expense", "Report"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 35, "series": "dukan", "title": "सप्लायर & खरेदी नोंद", "description": "कोणाकडून किती माल घेतला आणि किती पैसे बाकी आहेत.", "tags": ["Supplier", "Purchase"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 36, "series": "dukan", "title": "माल परत & बिल रद्द", "description": "परत आलेला माल स्टॉकमध्ये जमा करा आणि बिल दुरुस्त करा.", "tags": ["Return", "Billing", "Stock"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 37, "series": "dukan", "title": "Expiry Date Alert", "description": "मुदत संपत आलेल्या मालाची यादी वेळेआधी बघा.", "tags": ["Expiry", "Alert", "Inventory"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 38, "series": "dukan", "title": "Excel / CSV Import-Export", "description": "शेकडो प्रॉडक्ट एका फाईलमधून एकदम App मध्ये आणा.", "tags": ["Excel", "CSV", "Import"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 39, "series": "dukan", "title": "डेटा Backup", "description": "दुकानाचा पूर्ण डेटा एका फाईलमध्ये सुरक्षित ठेवा.", "tags": ["Backup", "Data"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 40, "series": "dukan", "title": "डेटा Restore: नवीन फोनमध्ये", "description": "फोन बदलला तरी जुना डेटा काही मिनिटांत परत मिळवा.", "tags": ["Restore", "Backup", "Data"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 41, "series": "dukan", "title": "PIN लॉक & सुरक्षा", "description": "App ला PIN लावा, म्हणजे हिशोब फक्त मालकालाच दिसेल.", "tags": ["PIN", "Security"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 42, "series": "dukan", "title": "मालक & कामगार लॉगिन", "description": "कामगाराला फक्त बिलिंग, मालकाला सर्व रिपोर्ट.", "tags": ["Login", "Staff", "Security"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 43, "series": "dukan", "title": "मराठी / English भाषा बदल", "description": "एका बटणावर पूर्ण App ची भाषा बदला.", "tags": ["Marathi", "Language", "Settings"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 44, "series": "dukan", "title": "Dark Mode & UI पॉलिश", "description": "रात्री डोळ्यांना सोपा Dark Mode आणि नीटनेटका UI.", "tags": ["Dark Mode", "UI", "Design"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 45, "series": "dukan", "title": "होम स्क्रीनवर Install (PWA)", "description": "Play Store शिवाय App फोनवर Install करा, Offline चालवा.", "tags": ["PWA", "Install", "Offline"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 46, "series": "dukan", "title": "टेस्टिंग & Bug Fix", "description": "खऱ्या दुकानात वापरून चुका शोधा आणि AI कडून दुरुस्त करा.", "tags": ["Testing", "Bug Fix"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 47, "series": "dukan", "title": "Web App ते APK", "description": "तयार App चं Android APK मध्ये रूपांतर करा.", "tags": ["APK", "Android"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 48, "series": "dukan", "title": "App Icon, Splash & APK Signing", "description": "स्वतःचा आयकॉन लावा आणि APK रिलीजसाठी साइन करा.", "tags": ["APK", "Icon", "Release"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 49, "series": "dukan", "title": "GitHub Release & डाउनलोड लिंक", "description": "APK GitHub वर टाका आणि सर्वांसोबत लिंक शेअर करा.", "tags": ["GitHub", "Release", "APK"], "youtube": "", "instagram": "", "facebook": "" },
+    { "day": 50, "series": "dukan", "title": "Full YouTube Tutorial: पूर्ण दुकान App", "description": "सुरुवातीपासून शेवटपर्यंत पूर्ण App एकाच व्हिडिओमध्ये.", "tags": ["YouTube", "Tutorial", "Full Course"], "youtube": "", "instagram": "", "facebook": "" }
+  ]
+}
